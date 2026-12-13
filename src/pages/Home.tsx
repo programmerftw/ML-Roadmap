@@ -1,9 +1,10 @@
-import { ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, Clock3, Download, FolderKanban, LayoutGrid, List } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, Clock3, Cpu, Download, FolderKanban, LayoutGrid, List } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ModelStack from '../components/ModelStack';
 import PhaseArt from '../components/PhaseArt';
 import { numberLabel, phases, unitPath, units } from '../data/roadmapData';
 import { useProgress } from '../progress';
+import { LabList } from '../components/LabList';
 
 function Hero() {
   const { last, done } = useProgress();
@@ -21,7 +22,7 @@ function Hero() {
             <Link className="btn primary" to={resume?.path ?? '/journey'}>
               {!resume ? 'Review roadmap' : index > 0 || done.length ? 'Continue learning' : 'Start learning'} <ArrowRight />
             </Link>
-            <Link className="btn" to="/resources"><BookOpen /> Browse resources</Link>
+            <Link className="btn" to="/inference"><Cpu /> LLM inference</Link>
           </div>
         </div>
         <ModelStack />
@@ -52,11 +53,11 @@ export default function Home({ projects = false }: { projects?: boolean }) {
       {projects ? <div className="wrap page-heading">
         <div className="mono accent">Practice</div>
         <h1>Projects<span>.</span></h1>
-        <p>Build a portfolio one phase at a time. Each brief includes a goal, deliverables, and the lessons you’ll need.</p>
+        <p>Build a portfolio one phase at a time. Try a project brief or <Link className="text-link" to="#labs">run an inference lab</Link> with Python.</p>
       </div> : <Hero />}
       <section id="path" className="wrap curriculum">
         <div className="section-heading">
-          <h2>{projects ? 'All projects' : 'Learning path'}</h2>
+          <h2>{projects ? 'AI/ML projects' : 'Learning path'}</h2>
           <span className="count">{phases.length} {projects ? 'projects' : 'phases'}</span>
           {!projects && <div className="overall">
             <progress value={done.length} max={units.length} aria-label="Overall progress" />
@@ -93,10 +94,18 @@ export default function Home({ projects = false }: { projects?: boolean }) {
             </Link>;
           })}
         </div>
-        {!projects && <div className="path-note">
+        {projects ? <LabList /> : <div className="path-note">
           <p>Estimates include one project per phase. Progress is saved in this browser.</p>
           <button className="btn" onClick={() => window.print()}><Download /> Print / Save PDF</button>
         </div>}
+        {!projects && <section className="next-track">
+          <div>
+            <span className="mono accent">Specialization · 12 phases</span>
+            <h2>How does an LLM serve a crowd?</h2>
+            <p>Trace a single token, estimate GPU memory, and run experiments on scheduling and latency. Start on your laptop with Python.</p>
+          </div>
+          <Link className="btn primary" to="/inference">Explore LLM inference <ArrowRight /></Link>
+        </section>}
       </section>
       {!projects && <PrintGuide />}
     </>

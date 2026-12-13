@@ -5,6 +5,8 @@ import { checks } from '../data/checks';
 import { numberLabel, phases, units } from '../data/roadmapData';
 import { useProgress } from '../progress';
 import ResourceLink from '../components/ResourceLink';
+import PythonExample from '../components/PythonExample';
+import { examples, lectures } from '../data/examples';
 
 function QuickCheck({ id }: { id: keyof typeof checks }) {
   const [choice, select] = useState<number>();
@@ -38,11 +40,12 @@ export default function LearningJourney() {
   const steps = units.filter(item => item.phase === phase);
   const position = steps.indexOf(unit);
   const lesson = phase.lessons[position];
+  const lecture = lectures.find(video => video.phase === phase);
   const complete = done.includes(pathname);
   const next = units[index + 1];
   const count = steps.filter(step => done.includes(step.path)).length;
 
-  return <div className={`wrap study color-${phases.indexOf(phase)}`}>
+  return <div className={`wrap study core-reader color-${phases.indexOf(phase)}`}>
     <Link className="back" to="/journey"><ArrowLeft size={16} /> Learning path</Link>
     <div className="study-layout">
       <aside>
@@ -64,6 +67,10 @@ export default function LearningJourney() {
         <h1>{unit.title}</h1>
         {lesson ? <>
           <p>{lesson.insight}</p>
+          {lesson.id === 'python' && <p className="setup">First time coding? <a className="text-link" href="https://www.python.org/downloads/" target="_blank" rel="noreferrer">Install Python 3</a>, then open the downloaded example in IDLE and choose Run → Run Module. You can also use a terminal.</p>}
+          <h2>Worked example</h2>
+          <p>{examples[lesson.id].walkthrough}</p>
+          <PythonExample key={lesson.id} example={examples[lesson.id]} name={`demo-${lesson.id}`} />
           <h2>Study material</h2>
           <ResourceLink resource={lesson.resource} />
           <section className="task">
@@ -88,6 +95,11 @@ export default function LearningJourney() {
             {!next ? 'Back to path' : !lesson ? 'Next phase' : position === phase.lessons.length - 1 ? 'Project' : 'Next lesson'} <ArrowRight />
           </Link>
         </div>
+        {lecture && <section id="watch" className="source-item">
+          <h2>Watch for this phase</h2>
+          <ResourceLink resource={lecture} />
+          <p>{lecture.focus}</p>
+        </section>}
       </article>
     </div>
   </div>;

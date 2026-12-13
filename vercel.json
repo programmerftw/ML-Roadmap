@@ -1,7 +1,4 @@
 {
-  "rewrites": [
-    { "source": "/journey/:path*", "destination": "/index.html" },
-    { "source": "/projects", "destination": "/index.html" },
-    { "source": "/resources", "destination": "/index.html" }
-  ]
+  "cleanUrls": true,
+  "trailingSlash": false
 }
