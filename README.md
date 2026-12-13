@@ -1,37 +1,30 @@
-# Zero to ML Engineer: Your Complete Roadmap
+# ML Roadmap
 
-![Course Banner](./public/home.png)
+A free, self-paced AI/ML curriculum by Ujjwal Balaji. Learners can start with Python, math and classical ML, or jump to transformers, LLM applications, retrieval, agents, post-training and production systems.
 
-## Overview
+Each phase includes five lessons with a reference, an exercise and a quick check, followed by a project. Time estimates include practice. Some training and serving exercises need extra memory or compute; the website does not run models or require API keys.
 
-This project is a curated roadmap of free YouTube videos, organized into an 6-month bootcamp-style course for aspiring machine learning engineers. It's designed to take beginners from zero knowledge to full proficiency without the need for expensive courses or a CS degree.
+## Use the roadmap
 
-## Live Demo
+- Open `/` or `/journey` for the curriculum. Use **Print / Save PDF** below the phases for an offline checklist.
+- Press Cmd/Ctrl + K to find a phase, lesson, project or learning resource.
+- Browse `/projects` for project briefs and `/resources` for searchable references and bookmarks.
+- Completion, last visited lesson, bookmarks, layout and theme are stored in this browser. Clearing site data removes them. There is no account or cross-device sync.
 
-Experience the course roadmap: [Zero to ML Engg](https://ml-roadmap-nine.vercel.app/)
+## Local development
 
+Use Node.js 22.18+ with npm. The tests use Node’s native TypeScript support.
 
-## Features
+```sh
+npm ci
+npm run dev
+```
 
-- 100% Free 6-Month Bootcamp
-- Curated content from various YouTube creators.
-- Structured learning path for ML enthusiats.
-- Focus on practical, industry-relevant skills.
-- No CS degree is required.
+Run `npm test` for curriculum checks, `npm run lint` for ESLint, and `npm run build` to type-check and create `dist/`. Use `npm run preview` to inspect that build.
 
-## Tech Stack
+This is a React + TypeScript single-page app built with Vite. `vercel.json` handles direct visits to client routes. Other static hosts need an equivalent fallback to `index.html`.
 
-- Frontend: Vite, React, Typescript
-- Hosting: Vercel
+## Updating the course
 
-## Why This Course?
-
-- Learn the basics for free before investing in expensive courses.
-- Structured approach to AI and machine learning.
-- Aims to help learners earn their first tech salary.
-- Provides a foundation for further specialized learning.
-
-## Contributing
-
-We welcome contributions from everyone. 
+Edit `src/data/roadmapData.ts` and add a matching question in `src/data/checks.ts`. Correct answer indices start at zero. Use stable phase and lesson IDs: they form the shared URLs and saved completion keys. Resource URLs double as bookmark keys. For new phases, add the matching illustration in `src/components/PhaseArt.tsx` and color in `src/index.css`.
 

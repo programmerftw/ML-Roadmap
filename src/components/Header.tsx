@@ -1,130 +1,113 @@
-import  { useState } from 'react';
-import { Github, FileText, Menu, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, Github, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+import { phases, resources, unitPath } from '../data/roadmapData';
+import { useProgress } from '../progress';
 
-const Header = () => {
-  const location = useLocation();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  
-  const handlePdfPreview = () => {
-    window.open('/ML ROADMAPS.pdf', '_blank');
-  };
+const entries = [
+  ...phases.map(phase => ({ title: phase.title, info: 'Phase', path: unitPath(phase), keywords: phase.summary })),
+  ...resources.map(({ phase, lesson, title, author }) => ({
+    title: lesson.title, info: phase.title, path: unitPath(phase, lesson.id), keywords: `${title} ${author} ${lesson.insight}`,
+  })),
+  ...phases.map(phase => ({ title: phase.project.title, info: 'Project', path: unitPath(phase, 'project'), keywords: phase.project.goal })),
+];
+
+export default function Header() {
+  const { dark, setState } = useProgress();
+  const { pathname } = useLocation();
+  const [menu, setMenu] = useState(false);
+  const [query, setQuery] = useState('');
+  const header = useRef<HTMLElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const term = query.trim().toLowerCase();
+  const results = entries.filter(item => `${item.title} ${item.info} ${item.keywords}`.toLowerCase().includes(term))
+    .sort((a, b) => Number(b.title.toLowerCase().includes(term)) - Number(a.title.toLowerCase().includes(term)));
+
+  function openSearch() {
+    setQuery('');
+    setMenu(false);
+    dialog.current?.showModal();
+  }
+  useEffect(() => {
+    function dismissMenu(event: Event) {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) setMenu(false);
+    }
+    function shortcuts(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        openSearch();
+      }
+      if (event.key === 'Escape') setMenu(false);
+    }
+    window.addEventListener('keydown', shortcuts);
+    document.addEventListener('pointerdown', dismissMenu);
+    document.addEventListener('focusin', dismissMenu);
+    return () => {
+      window.removeEventListener('keydown', shortcuts);
+      document.removeEventListener('pointerdown', dismissMenu);
+      document.removeEventListener('focusin', dismissMenu);
+    };
+  }, []);
 
   return (
-    <header className="fixed w-full bg-gray-900/95 backdrop-blur-sm border-b border-gray-800 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <div className="flex items-center">
-            <Link to="/" className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
-              ML Roadmap
+    <header ref={header}>
+      <div className="wrap bar">
+        <Link className="brand" to="/" onClick={() => setMenu(false)}>
+          <img src="/mark.svg" alt="" width="33" height="33" />ML Roadmap
+        </Link>
+        <nav id="navigation" className={menu ? 'open' : ''} aria-label="Main">
+          {[['/', 'Roadmap'], ['/projects', 'Projects'], ['/resources', 'Resources']].map(([url, title]) => (
+            <Link key={url} to={url} onClick={() => setMenu(false)}
+              aria-current={pathname === url || (url === '/' && pathname.startsWith('/journey')) ? 'page' : undefined}>
+              {title}
             </Link>
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="flex md:hidden">
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-gray-300 hover:text-white p-2"
-            >
-              {isMenuOpen ? (
-                <X className="h-6 w-6" />
-              ) : (
-                <Menu className="h-6 w-6" />
-              )}
-            </button>
-          </div>
-
-          {/* Desktop navigation */}
-          <div className="hidden md:flex items-center gap-4">
-            <Link
-              to="/journey"
-              className={`px-4 py-2 rounded-lg transition-colors ${
-                location.pathname === '/journey'
-                  ? 'bg-purple-600 text-white'
-                  : 'text-gray-300 hover:bg-gray-800 hover:text-white'
-              }`}
-            >
-              Roadmap
-            </Link>
-            <Link
-              to="/resources"
-              className={`px-4 py-2 rounded-lg transition-colors ${
-                location.pathname === '/resources'
-                  ? 'bg-purple-600 text-white'
-                  : 'text-gray-300 hover:bg-gray-800 hover:text-white'
-              }`}
-            >
-              Resources
-            </Link>
-            <button
-              onClick={handlePdfPreview}
-              className="flex items-center gap-2 px-4 py-2 text-gray-300 hover:text-white rounded-lg transition-colors hover:bg-gray-800"
-            >
-              <FileText className="w-5 h-5" />
-              <span>PDF Guide</span>
-            </button>
-            <a
-              href="https://github.com/programmerftw/ML-Roadmap"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-gray-300 hover:text-white px-4 py-2 rounded-lg transition-colors hover:bg-gray-800"
-            >
-              <Github className="w-5 h-5" />
-              <span>Open Source</span>
-            </a>
-          </div>
+          ))}
+        </nav>
+        <div className="utilities">
+          <button className="search-trigger" onClick={openSearch} aria-label="Search curriculum">
+            <Search size={17} /><span>Search</span><kbd>⌘ K</kbd>
+          </button>
+          <a className="icon github" href="https://github.com/programmerftw/ML-Roadmap" target="_blank" rel="noreferrer" aria-label="GitHub repository"><Github /></a>
+          <button className="icon" aria-label={`Switch to ${dark ? 'light' : 'dark'} mode`}
+            onClick={() => setState(prev => ({ ...prev, dark: !prev.dark }))}>
+            {dark ? <Sun /> : <Moon />}
+          </button>
+          <button className="icon menu" aria-label="Menu" aria-controls="navigation" aria-expanded={menu} onClick={() => setMenu(!menu)}>
+            {menu ? <X /> : <Menu />}
+          </button>
         </div>
-
-        {/* Mobile navigation */}
-        {isMenuOpen && (
-          <div className="md:hidden py-4 space-y-2">
-            <Link
-              to="/journey"
-              className={`block px-4 py-2 rounded-lg transition-colors ${
-                location.pathname === '/journey'
-                  ? 'bg-purple-600 text-white'
-                  : 'text-gray-300 hover:bg-gray-800 hover:text-white'
-              }`}
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Roadmap
-            </Link>
-            <Link
-              to="/resources"
-              className={`block px-4 py-2 rounded-lg transition-colors ${
-                location.pathname === '/resources'
-                  ? 'bg-purple-600 text-white'
-                  : 'text-gray-300 hover:bg-gray-800 hover:text-white'
-              }`}
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Resources
-            </Link>
-            <button
-              onClick={() => {
-                handlePdfPreview();
-                setIsMenuOpen(false);
-              }}
-              className="w-full flex items-center gap-2 px-4 py-2 text-gray-300 hover:text-white rounded-lg transition-colors hover:bg-gray-800"
-            >
-              <FileText className="w-5 h-5" />
-              <span>PDF Guide</span>
-            </button>
-            <a
-              href="https://github.com/programmerftw/ML-Roadmap"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full flex items-center gap-2 px-4 py-2 text-gray-300 hover:text-white rounded-lg transition-colors hover:bg-gray-800"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              <Github className="w-5 h-5" />
-              <span>Open Source</span>
-            </a>
-          </div>
-        )}
       </div>
+      <dialog ref={dialog} aria-label="Search curriculum" onClick={e => {
+        if (e.target === dialog.current) dialog.current?.close();
+      }}>
+        <div className="search-field">
+          <Search />
+          <input type="search" value={query} aria-label="Search curriculum" placeholder="Search lessons, projects, resources…"
+            onChange={e => setQuery(e.target.value)}
+            onKeyDown={e => {
+              if (e.key === 'Enter') dialog.current?.querySelector('a')?.click();
+              if (e.key === 'ArrowDown') dialog.current?.querySelector('a')?.focus();
+            }} />
+          <button className="icon" aria-label="Close search" onClick={() => dialog.current?.close()}><X /></button>
+        </div>
+        <div className="matches" key={term}>
+          <p className="mono" role="status">{term ? `${results.length} ${results.length === 1 ? 'result' : 'results'}` : 'Jump to a phase'}</p>
+          {(term ? results : results.slice(0, phases.length)).map(item => (
+            <Link key={item.title} to={item.path} onClick={() => dialog.current?.close()}
+              onKeyDown={event => {
+                if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                  event.preventDefault();
+                  const next = event.key === 'ArrowDown' ? event.currentTarget.nextElementSibling : event.currentTarget.previousElementSibling;
+                  if (next instanceof HTMLAnchorElement) next.focus();
+                  else if (event.key === 'ArrowUp') dialog.current?.querySelector('input')?.focus();
+                }
+              }}>
+              <span>{item.title}<small>{item.info}</small></span><ArrowRight size={17} />
+            </Link>
+          ))}
+          {!results.length && <p>Try “Python”, “RAG” or “attention”.</p>}
+        </div>
+      </dialog>
     </header>
   );
-};
-
-export default Header;
+}
