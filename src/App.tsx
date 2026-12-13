@@ -10,19 +10,52 @@ import { pages } from './data/pages';
 import Inference from './pages/Inference';
 import InferenceReader from './pages/InferenceReader';
 import Notebook from './pages/Notebook';
+import { resourceStructuredData } from './data/resourceSeo';
+import { findResources } from './data/resourceLibrary';
 
 export function Site() {
   const progress = useProgressState();
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, search } = useLocation();
   useEffect(() => {
     const page = pages[pathname];
     document.title = `${page?.title ?? 'Page not found'} · ML Roadmap`;
     document.querySelector('meta[name="description"]')?.setAttribute('content', page?.description ?? '');
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', page?.description ?? '');
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) canonical.href = new URL(pathname, canonical.href).href;
+    const robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (pathname === '/inference/notebook') {
+      const meta = robots ?? document.createElement('meta');
+      meta.name = 'robots';
+      meta.content = 'noindex';
+      if (!robots) document.head.appendChild(meta);
+    } else robots?.remove();
     const target = document.getElementById(hash.slice(1) || (pathname === '/journey' ? 'path' : ''));
-    if (target) target.scrollIntoView();
-    else window.scrollTo(0, 0);
-    document.getElementById('main')?.focus({ preventScroll: true });
+    if (target) {
+      target.scrollIntoView();
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    } else {
+      window.scrollTo(0, 0);
+      document.getElementById('main')?.focus({ preventScroll: true });
+    }
   }, [pathname, hash]);
+
+  useEffect(() => {
+    const structuredData = document.getElementById('resource-structured-data');
+    if (pathname !== '/resources') {
+      structuredData?.remove();
+      return;
+    }
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const origin = canonical ? new URL(canonical.href).origin : window.location.origin;
+    const script = structuredData ?? document.createElement('script');
+    script.id = 'resource-structured-data';
+    script.setAttribute('type', 'application/ld+json');
+    script.textContent = JSON.stringify(resourceStructuredData(origin, findResources(new URLSearchParams(search), progress.saved)));
+    if (!structuredData) document.head.appendChild(script);
+  }, [pathname, search, progress.saved]);
 
   return (
     <ProgressContext.Provider value={progress}>

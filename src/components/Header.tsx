@@ -5,6 +5,7 @@ import { phases, resources, unitPath } from '../data/roadmapData';
 import { lectures } from '../data/examples';
 import { pathFor, topics, track, trackUnits } from '../data/inference';
 import { useProgress } from '../progress';
+import { creator, creatorResources } from '../data/creatorResources';
 
 const shortcuts = [
   { title: 'LLM Inference', info: 'Specialization · 12 phases', path: '/inference', keywords: 'gpu serving' },
@@ -15,6 +16,11 @@ const shortcuts = [
 const normalize = (s: string) => s.toLowerCase().replace(/[-_‐–]/g, ' ');
 const entries = [
   ...shortcuts,
+  ...creatorResources.map(item => ({
+    title: item.title, info: `${item.format} · ${creator.authorName}`, path: `/resources#${item.id}`,
+    keywords: `${item.author} ${creator.searchAliases} ${item.focus} ${item.prerequisites} ${item.series ?? ''}`,
+    priority: item.tier === 'essential' ? 2 : 1,
+  })),
   ...resources.map(({ phase, lesson, title, author }) => ({
     title: lesson.title, info: phase.title, path: unitPath(phase, lesson.id), keywords: `${title} ${author} ${lesson.insight}`,
   })),
@@ -29,7 +35,7 @@ const entries = [
   ...track.flatMap(phase => phase.sources.map(item => ({
     title: item.title, info: `${item.format} · ${phase.title}`, path: `${pathFor(phase)}#sources`, keywords: item.author,
   }))),
-].map(item => ({ ...item, text: normalize(`${item.title} ${item.info} ${item.keywords}`) }));
+].map(item => ({ ...item, priority: 'priority' in item && typeof item.priority === 'number' ? item.priority : 0, text: normalize(`${item.title} ${item.info} ${item.keywords}`) }));
 
 export default function Header() {
   const { dark, setState } = useProgress();
@@ -39,8 +45,10 @@ export default function Header() {
   const header = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const term = normalize(query.trim());
-  const results = !term ? shortcuts : entries.filter(item => item.text.includes(term))
-    .sort((a, b) => Number(normalize(b.title).includes(term)) - Number(normalize(a.title).includes(term)));
+  const terms = term.split(/\s+/);
+  const titleScore = (title: string) => terms.filter(word => normalize(title).includes(word)).length;
+  const results = !term ? shortcuts : entries.filter(item => terms.every(word => item.text.includes(word)))
+    .sort((a, b) => titleScore(b.title) - titleScore(a.title) || b.priority - a.priority);
 
   function openSearch() {
     setQuery('');

@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
-import { track, trackSources } from './data/inference';
+import { track } from './data/inference';
+import { library } from './data/resourceLibrary';
 import { milestones, questions } from './data/inference/reference';
 
 export type Entry = {
@@ -83,7 +84,7 @@ export function exportBook(book: Book, saved: string[], done: string[]) {
   for (const group of milestones) {
     lines.push(`\n## ${group.title}`, ...group.items.map(item => `${mark(item)} ${item}`));
   }
-  lines.push('\n## Bookmarks', ...saved.map(url => `- ${trackSources.find(s => s.url === url)?.title ?? 'Resource'}: ${url}`));
+  lines.push('\n## Bookmarks', ...saved.map(url => `- ${library.find(s => s.url === url)?.title ?? 'Resource'}: ${url}`));
   const anchor = document.createElement('a');
   anchor.download = 'inference-notebook.md';
   anchor.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/markdown' }));

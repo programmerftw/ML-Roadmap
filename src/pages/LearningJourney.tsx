@@ -7,6 +7,7 @@ import { useProgress } from '../progress';
 import ResourceLink from '../components/ResourceLink';
 import PythonExample from '../components/PythonExample';
 import { examples, lectures } from '../data/examples';
+import LessonResources from '../components/LessonResources';
 
 function QuickCheck({ id }: { id: keyof typeof checks }) {
   const [choice, select] = useState<number>();
@@ -95,6 +96,7 @@ export default function LearningJourney() {
             {!next ? 'Back to path' : !lesson ? 'Next phase' : position === phase.lessons.length - 1 ? 'Project' : 'Next lesson'} <ArrowRight />
           </Link>
         </div>
+        <LessonResources path={pathname} />
         {lecture && <section id="watch" className="source-item">
           <h2>Watch for this phase</h2>
           <ResourceLink resource={lecture} />

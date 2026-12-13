@@ -1,0 +1,941 @@
+{
+  "schemaVersion": 1,
+  "creator": {
+    "name": "Neural Breakdown with AVB",
+    "channelId": "UC6MhHkSosYXAD-LTXBWyLMg",
+    "channelUrl": "https://www.youtube.com/@avb_fj",
+    "authorName": "Avishek Biswas"
+  },
+  "checkedAt": "2026-12-14",
+  "verification": {
+    "method": "Read unauthenticated public YouTube watch-page metadata and checked that playabilityStatus.status was OK for every retained video.",
+    "discovery": "Paginated the channel Videos tab to its end; inspected Shorts, channel Home and all 12 creator playlists.",
+    "curriculumReview": "Matched creator-authored descriptions and chapter labels to curriculum topics and prerequisites.",
+    "playbackReviewed": false,
+    "transcriptsReviewed": false,
+    "downloadedMedia": false
+  },
+  "coverage": {
+    "channelReportedVideos": 92,
+    "discoveredRegularVideos": 82,
+    "discoveredShorts": 2,
+    "uniqueListedItemsChecked": 84,
+    "verifiedPublicVideos": 63,
+    "restrictedItemsOmitted": 21,
+    "creatorPlaylistsInspected": 12,
+    "curriculumVideos": 60,
+    "publicNonLessonsOmitted": 3,
+    "reportedItemsNotFoundInPublicLists": 8
+  },
+  "omissions": {
+    "restricted": {
+      "count": 21,
+      "reason": "Playback required channel membership. No restricted URLs are retained in this audit."
+    },
+    "unverifiedAdditionalLink": {
+      "count": 1,
+      "reason": "An additional creator-linked livestream returned HTTP 429; its access could not be verified and it is excluded."
+    },
+    "publicNonLessons": [
+      {
+        "id": "B4L7hCQQSZw",
+        "reason": "Inkscape art devlog; not a machine-learning lesson."
+      },
+      {
+        "id": "WHxQRi6uJ8c",
+        "reason": "Short platform promotion; link the public website separately."
+      },
+      {
+        "id": "WXIIBhHwRRQ",
+        "reason": "Short teaser; recommend the full multi-agent RL tutorial instead."
+      }
+    ]
+  },
+  "limits": [
+    "This audit covers the 84 discoverable listed items, not every video reported by the channel or every work the creator has ever published.",
+    "A public video does not establish public access to its companion code, slides, notebooks or other downloads; those require a separate public-source check.",
+    "Availability is recorded as of the checked date and may change.",
+    "Curriculum fit is based on metadata, descriptions and chapter labels; full playback and transcripts were not reviewed.",
+    "Only the verified public URLs below are approved by this audit. Unknown and unverified video IDs must not be inferred to be public."
+  ],
+  "publicVideos": [
+    {
+      "id": "-llkMpNH160",
+      "title": "Multimodal AI from First Principles - Neural Nets that can see, hear, AND write.",
+      "url": "https://www.youtube.com/watch?v=-llkMpNH160",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2023-05-27T08:18:57-07:00",
+      "durationSeconds": 1219,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "0P6-6KhBmZM",
+      "title": "Here is how Transformers ended the tradition of Inductive Bias in Neural Nets",
+      "url": "https://www.youtube.com/watch?v=0P6-6KhBmZM",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2023-11-30T17:54:01-08:00",
+      "durationSeconds": 725,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "49z6LWc3BXc",
+      "title": "You need to learn about LLM Swarm Orchestration right now!",
+      "url": "https://www.youtube.com/watch?v=49z6LWc3BXc",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-12-12T17:00:13-08:00",
+      "durationSeconds": 3603,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "4Djv3cWi5qE",
+      "title": "How is Deepseek V4 so cheap (A deep dive into Sparse Attention)",
+      "url": "https://www.youtube.com/watch?v=4Djv3cWi5qE",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-04-30T11:36:59-07:00",
+      "durationSeconds": 1257,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "4naXLhVfeho",
+      "title": "The many amazing things about Self-Attention and why they work",
+      "url": "https://www.youtube.com/watch?v=4naXLhVfeho",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2023-10-31T18:11:51-07:00",
+      "durationSeconds": 751,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "4xAU2bHazUs",
+      "title": "DeepSeek just solved LLM inferencing (again)",
+      "url": "https://www.youtube.com/watch?v=4xAU2bHazUs",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-09-19T20:45:07-07:00",
+      "durationSeconds": 2225,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "5Bym0ffALaU",
+      "title": "DSPy + Context Engineering - the fully hands-on Basics to Pro course!",
+      "url": "https://www.youtube.com/watch?v=5Bym0ffALaU",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2025-07-25T00:04:58-07:00",
+      "durationSeconds": 4944,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "6mP52zovozE",
+      "title": "Four principles to train better AI with Unity ML-Agents | Devlog 04",
+      "url": "https://www.youtube.com/watch?v=6mP52zovozE",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2023-03-30T17:19:14-07:00",
+      "durationSeconds": 545,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "6pyYc8Upl-0",
+      "title": "The complete TextGrad Tutorial - Easily optimize LLM prompts, math, and code!",
+      "url": "https://www.youtube.com/watch?v=6pyYc8Upl-0",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2024-09-20T15:20:11-07:00",
+      "durationSeconds": 1891,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "7zpz_AlFW2w",
+      "title": "Kolmogorov Arnold Networks (KAN) Paper Explained - An exciting new paradigm for Deep Learning?",
+      "url": "https://www.youtube.com/watch?v=7zpz_AlFW2w",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2024-05-11T07:37:43-07:00",
+      "durationSeconds": 1025,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "B4L7hCQQSZw",
+      "title": "My first vector art with Inkscape for my AI Game! (Unity Devlog 2)",
+      "url": "https://www.youtube.com/watch?v=B4L7hCQQSZw",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2023-02-26T06:30:07-08:00",
+      "durationSeconds": 254,
+      "includedInCurriculum": false,
+      "omissionReason": "Inkscape art devlog; not a machine-learning lesson."
+    },
+    {
+      "id": "B8Ur62D3J3U",
+      "title": "How to finetune LLMs on custom data domains using CPT | Chapter 1, SLM Training",
+      "url": "https://www.youtube.com/watch?v=B8Ur62D3J3U",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-03-29T14:36:42-07:00",
+      "durationSeconds": 1472,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "BE_kimatpnQ",
+      "title": "Understanding Zip-NeRF - a cool new AI algorithm for 3D scene synthesis",
+      "url": "https://www.youtube.com/watch?v=BE_kimatpnQ",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2023-04-22T10:12:16-07:00",
+      "durationSeconds": 877,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "EzDsrEvdgNQ",
+      "title": "If LLMs are text models, how do they generate images?",
+      "url": "https://www.youtube.com/watch?v=EzDsrEvdgNQ",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2023-12-19T20:31:25-08:00",
+      "durationSeconds": 1056,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "Fg8urTOImpY",
+      "title": "Writing Mixture of Experts LLMs from Scratch in PyTorch",
+      "url": "https://www.youtube.com/watch?v=Fg8urTOImpY",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2025-03-11T09:15:06-07:00",
+      "durationSeconds": 1704,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "FslFZx08beM",
+      "title": "Visualizing the Latent Space: This video will change how you imagine neural nets!",
+      "url": "https://www.youtube.com/watch?v=FslFZx08beM",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2023-08-13T16:34:40-07:00",
+      "durationSeconds": 599,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "Ji5VTbH7i08",
+      "title": "How to train Multi Agent Collaborative Agents with Reinforcement Learning (CTDE Explained)",
+      "url": "https://www.youtube.com/watch?v=Ji5VTbH7i08",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2025-12-04T04:30:06-08:00",
+      "durationSeconds": 1297,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "KRTEOkYftUY",
+      "title": "So you think you know Text to Video Diffusion models?",
+      "url": "https://www.youtube.com/watch?v=KRTEOkYftUY",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2024-09-14T07:35:06-07:00",
+      "durationSeconds": 752,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "LZ5xljPCJfA",
+      "title": "Building awesome Speech To Text Transformers from scratch - One line of Pytorch at a time!",
+      "url": "https://www.youtube.com/watch?v=LZ5xljPCJfA",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2025-04-09T06:00:06-07:00",
+      "durationSeconds": 3170,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "Lu1UWqVTbQg",
+      "title": "Let's build a Coding Agent Harness from Scratch (Step by Step, No frameworks)",
+      "url": "https://www.youtube.com/watch?v=Lu1UWqVTbQg",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-09-08T06:40:28-07:00",
+      "durationSeconds": 2901,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "N_PocrMHWbw",
+      "title": "The entire history of Computer Vision explained one core concept at a time.",
+      "url": "https://www.youtube.com/watch?v=N_PocrMHWbw",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2024-06-26T13:51:25-07:00",
+      "durationSeconds": 1298,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "OHh_SByRYmQ",
+      "title": "A guide to building Retrieval Augmented Generation (RAG) pipelines that actually work",
+      "url": "https://www.youtube.com/watch?v=OHh_SByRYmQ",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2024-10-22T12:42:33-07:00",
+      "durationSeconds": 1047,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "OhxJkqD1vuE",
+      "title": "Explaining the Segment Anything Model - Network architecture, Dataset, Training",
+      "url": "https://www.youtube.com/watch?v=OhxJkqD1vuE",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2023-05-01T20:05:20-07:00",
+      "durationSeconds": 782,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "Oj27kALfvr0",
+      "title": "Let's train Vision Language Models (VLM) from scratch using just Text-Only LLMs!",
+      "url": "https://www.youtube.com/watch?v=Oj27kALfvr0",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-01-30T15:09:43-08:00",
+      "durationSeconds": 1803,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "Qpx6WD0qekQ",
+      "title": "A visual guide on Reinforcement Learning - the 6 things that makes it “click”",
+      "url": "https://www.youtube.com/watch?v=Qpx6WD0qekQ",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2025-09-14T05:06:46-07:00",
+      "durationSeconds": 1983,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "ThG9EBbMhP8",
+      "title": "Sesame AI and RVQs - the network architecture behind VIRAL speech models",
+      "url": "https://www.youtube.com/watch?v=ThG9EBbMhP8",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2025-04-01T15:40:59-07:00",
+      "durationSeconds": 1152,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "WHxQRi6uJ8c",
+      "title": "I made a cool platform to study and discover research papers",
+      "url": "https://www.youtube.com/watch?v=WHxQRi6uJ8c",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-01-06T09:32:50-08:00",
+      "durationSeconds": 18,
+      "includedInCurriculum": false,
+      "omissionReason": "Short platform promotion; link the public website separately."
+    },
+    {
+      "id": "WXIIBhHwRRQ",
+      "title": "Multi agent Reinforcement Learning to avoid obstacles (Teaser)! #programming #machinelearning",
+      "url": "https://www.youtube.com/watch?v=WXIIBhHwRRQ",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2025-12-02T23:13:58-08:00",
+      "durationSeconds": 66,
+      "includedInCurriculum": false,
+      "omissionReason": "Short teaser; recommend the full multi-agent RL tutorial instead."
+    },
+    {
+      "id": "Yo5xgnIWGyg",
+      "title": "The most important paper in AI Interpretability right now",
+      "url": "https://www.youtube.com/watch?v=Yo5xgnIWGyg",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-10-25T10:14:02-07:00",
+      "durationSeconds": 3496,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "ZCxQ_IhMHPY",
+      "title": "The Science of Neural Networks (Intro to Mechanistic Interpretability)",
+      "url": "https://www.youtube.com/watch?v=ZCxQ_IhMHPY",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-10-15T20:00:11-07:00",
+      "durationSeconds": 4085,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "_ROckQHGHsU",
+      "title": "Complete DSPy Tutorial - Master LLM Prompt Programming in 8 amazing examples!",
+      "url": "https://www.youtube.com/watch?v=_ROckQHGHsU",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2024-08-08T13:13:50-07:00",
+      "durationSeconds": 2082,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "_fZwxh2aro8",
+      "title": "Let me explain PyTorch in 7 Concepts",
+      "url": "https://www.youtube.com/watch?v=_fZwxh2aro8",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2025-08-16T00:55:53-07:00",
+      "durationSeconds": 2567,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "bZcKYiwtw1I",
+      "title": "Finetune LLMs to teach them ANYTHING with Huggingface and Pytorch | Step-by-step tutorial",
+      "url": "https://www.youtube.com/watch?v=bZcKYiwtw1I",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2024-10-15T12:39:52-07:00",
+      "durationSeconds": 2335,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "dOkKO4SoeRQ",
+      "title": "Steering LLMs - Why neuron L23-N8799 turns Qwen absolutely evil (and how to find it)",
+      "url": "https://www.youtube.com/watch?v=dOkKO4SoeRQ",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-10-31T18:30:31-07:00",
+      "durationSeconds": 3396,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "dw0XFQ4SPc8",
+      "title": "How I trained a Diffusion Transformer to simulate the GTA-6 world",
+      "url": "https://www.youtube.com/watch?v=dw0XFQ4SPc8",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-12-05T17:30:21-08:00",
+      "durationSeconds": 2516,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "ehx8ydbYFDE",
+      "title": "JEPA Architectures - How neural networks learn abstract concepts about images (IJEPA)",
+      "url": "https://www.youtube.com/watch?v=ehx8ydbYFDE",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2023-06-22T17:20:36-07:00",
+      "durationSeconds": 576,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "frosrL1CEhw",
+      "title": "Neural Attention - This simple example will change how you think about it",
+      "url": "https://www.youtube.com/watch?v=frosrL1CEhw",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2023-10-18T16:24:35-07:00",
+      "durationSeconds": 1086,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "gMe85hVwC1M",
+      "title": "My AI played millions of games against itself | Self Play (Unity Devlog 05)",
+      "url": "https://www.youtube.com/watch?v=gMe85hVwC1M",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2023-04-22T19:54:40-07:00",
+      "durationSeconds": 454,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "gvZIUEL6Ruc",
+      "title": "Tiny Language Models - How to build INSANELY FAST local models | Chapter 2, SLM Training",
+      "url": "https://www.youtube.com/watch?v=gvZIUEL6Ruc",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-04-18T15:24:43-07:00",
+      "durationSeconds": 2801,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "hSJ-ZKBydXU",
+      "title": "Visually explaining Byte Latent Transformers - LLMs just got a massive breakthrough!",
+      "url": "https://www.youtube.com/watch?v=hSJ-ZKBydXU",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2024-12-27T05:00:06-08:00",
+      "durationSeconds": 2214,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "jSvLCk4nvYk",
+      "title": "Coding Image Segmentation with UNet from first principles | Football Computer Vision",
+      "url": "https://www.youtube.com/watch?v=jSvLCk4nvYk",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2024-04-11T12:03:28-07:00",
+      "durationSeconds": 651,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "kebSR2Ph7zg",
+      "title": "But what does a trained Convolution Neural Network actually learn? VISUALIZED!",
+      "url": "https://www.youtube.com/watch?v=kebSR2Ph7zg",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2024-03-29T12:06:49-07:00",
+      "durationSeconds": 1182,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "kxypcfrkUBI",
+      "title": "I trained a TINY Reasoning Language Model from scratch with RL | Chapter 4, SLM Training",
+      "url": "https://www.youtube.com/watch?v=kxypcfrkUBI",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-08-15T20:49:54-07:00",
+      "durationSeconds": 2187,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "l4KitGnDXxo",
+      "title": "Vision Transformers - The big picture of how and why it works so well.",
+      "url": "https://www.youtube.com/watch?v=l4KitGnDXxo",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2024-11-13T13:20:11-08:00",
+      "durationSeconds": 942,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "l9geEcn-A6Q",
+      "title": "I am training an AI to dodge bullets with Unity! (Devlog 1)",
+      "url": "https://www.youtube.com/watch?v=l9geEcn-A6Q",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2023-02-13T13:48:06-08:00",
+      "durationSeconds": 562,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "mIzbiO-7Jfc",
+      "title": "My AI now trains 10x faster and is WAY better than me! | Unity ML Agents | Devlog 03",
+      "url": "https://www.youtube.com/watch?v=mIzbiO-7Jfc",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2023-03-14T12:53:07-07:00",
+      "durationSeconds": 470,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "mPmdI-0ISx4",
+      "title": "Computer Vision was HARD until I learned these network architectures",
+      "url": "https://www.youtube.com/watch?v=mPmdI-0ISx4",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-11-21T18:00:18-08:00",
+      "durationSeconds": 3594,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "n4GPdsQnHqc",
+      "title": "How to build your own long-term Agentic Memory System for LLMs | Mem0 from scratch in DSPy",
+      "url": "https://www.youtube.com/watch?v=n4GPdsQnHqc",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2025-10-23T05:31:07-07:00",
+      "durationSeconds": 3117,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "nxaVvvrezbY",
+      "title": "Recursive Language Models (RLMs) - Let's build the coolest agents ever! (Theory & Code)",
+      "url": "https://www.youtube.com/watch?v=nxaVvvrezbY",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-02-21T13:27:38-08:00",
+      "durationSeconds": 2971,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "oOw834guRBc",
+      "title": "The Day 1 Guide to Weight Space Programming (the craziest tech in AI right now)",
+      "url": "https://www.youtube.com/watch?v=oOw834guRBc",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-11-07T16:30:08-08:00",
+      "durationSeconds": 2452,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "pGVTWZnixPc",
+      "title": "How to write YOLO networks from the ground up for object detection",
+      "url": "https://www.youtube.com/watch?v=pGVTWZnixPc",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2024-09-06T12:08:37-07:00",
+      "durationSeconds": 1260,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "qQwg2nFtZ1Y",
+      "title": "Direct Preference Optimization, Model Alignment, and Post training | Chapter 3, SLM Training",
+      "url": "https://www.youtube.com/watch?v=qQwg2nFtZ1Y",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-05-30T14:12:13-07:00",
+      "durationSeconds": 2064,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "qk2WqjDtAEM",
+      "title": "Build your own Self-Improving \"Always-On\" Agent Harness in Python! (Step by Step Guide)",
+      "url": "https://www.youtube.com/watch?v=qk2WqjDtAEM",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-11-28T21:34:01-08:00",
+      "durationSeconds": 2900,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "rkNrmlDpTKE",
+      "title": "DeepSeekV4 - Manifold Constrained Hyper Connections (mHC) and the evolution of ResNets",
+      "url": "https://www.youtube.com/watch?v=rkNrmlDpTKE",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-01-11T05:00:06-08:00",
+      "durationSeconds": 1326,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "s3OUzmUDdg8",
+      "title": "From Attention to Generative Language Models - One line of code at a time!",
+      "url": "https://www.youtube.com/watch?v=s3OUzmUDdg8",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2024-10-30T22:07:11-07:00",
+      "durationSeconds": 2829,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "sF3CNPbWA8o",
+      "title": "How to TRAIN your own JEV-like Decision Language Model from scratch",
+      "url": "https://www.youtube.com/watch?v=sF3CNPbWA8o",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-10-03T20:30:17-07:00",
+      "durationSeconds": 6539,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "sz30TDttIBA",
+      "title": "How Neural Nets estimate depth from 2D images? Monocular Depth Estimation Explained!",
+      "url": "https://www.youtube.com/watch?v=sz30TDttIBA",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2024-07-19T12:24:10-07:00",
+      "durationSeconds": 776,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "uocYQH0cWTs",
+      "title": "10 years of NLP history explained in 50 concepts | From Word2Vec, RNNs to GPT",
+      "url": "https://www.youtube.com/watch?v=uocYQH0cWTs",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2023-05-10T16:29:52-07:00",
+      "durationSeconds": 1052,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "w8YQcEd77_o",
+      "title": "Text to Image Diffusion AI Model from scratch - Explained one line of code at a time!",
+      "url": "https://www.youtube.com/watch?v=w8YQcEd77_o",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2024-05-26T14:16:03-07:00",
+      "durationSeconds": 1498,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "wMGb97EZkVU",
+      "title": "How does Segment Anything 2 (SAM 2) work? Paper and Network Architecture Explained!",
+      "url": "https://www.youtube.com/watch?v=wMGb97EZkVU",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2024-08-02T15:04:49-07:00",
+      "durationSeconds": 940,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "yGkJj_4bjpE",
+      "title": "How to finetune LLMs to THINK with Reinforcement Learning (GRPO from scratch!)",
+      "url": "https://www.youtube.com/watch?v=yGkJj_4bjpE",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2025-06-29T04:39:18-07:00",
+      "durationSeconds": 3066,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "z0Y8-IUwBKE",
+      "title": "Let me explain Looped Transformers to you",
+      "url": "https://www.youtube.com/watch?v=z0Y8-IUwBKE",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2026-09-01T20:30:18-07:00",
+      "durationSeconds": 1321,
+      "includedInCurriculum": true
+    },
+    {
+      "id": "zOXcNFM8dt4",
+      "title": "Reinforcement Learning AI through 4 famous projects!",
+      "url": "https://www.youtube.com/watch?v=zOXcNFM8dt4",
+      "access": "public",
+      "playerStatus": "OK",
+      "checkedAt": "2026-12-14",
+      "published": "2023-09-06T08:15:48-07:00",
+      "durationSeconds": 798,
+      "includedInCurriculum": true
+    }
+  ],
+  "publicCompanions": [
+    {
+      "id": "avb-finetuning-recipes",
+      "title": "Fine-tuning Recipes",
+      "url": "https://github.com/avbiswas/finetuning_recipes",
+      "format": "Code",
+      "access": "public",
+      "checkedAt": "2026-12-14",
+      "evidence": "Public page or README inspected without authentication; code execution not tested"
+    },
+    {
+      "id": "avb-text-albumentations",
+      "title": "Text Albumentations: instruction dataset generation",
+      "url": "https://github.com/avbiswas/text-albumentations",
+      "format": "Code",
+      "access": "public",
+      "checkedAt": "2026-12-14",
+      "evidence": "Public page or README inspected without authentication; code execution not tested"
+    },
+    {
+      "id": "avb-neural-txt",
+      "title": "Neural TXT: small local NLP models",
+      "url": "https://github.com/avbiswas/neural-txt",
+      "format": "Code",
+      "access": "public",
+      "checkedAt": "2026-12-14",
+      "evidence": "Public page or README inspected without authentication; code execution not tested"
+    },
+    {
+      "id": "avb-context-engineering-dspy",
+      "title": "Context Engineering with DSPy",
+      "url": "https://github.com/avbiswas/context-engineering-dspy",
+      "format": "Code",
+      "access": "public",
+      "checkedAt": "2026-12-14",
+      "evidence": "Public page or README inspected without authentication; code execution not tested"
+    },
+    {
+      "id": "avb-mem0-dspy",
+      "title": "Build a persistent LLM memory layer",
+      "url": "https://github.com/avbiswas/mem0-dspy",
+      "format": "Code",
+      "access": "public",
+      "checkedAt": "2026-12-14",
+      "evidence": "Public page or README inspected without authentication; code execution not tested"
+    },
+    {
+      "id": "avb-neural-code",
+      "title": "Neural Code: a minimal coding harness",
+      "url": "https://github.com/avbiswas/neural-code",
+      "format": "Code",
+      "access": "public",
+      "checkedAt": "2026-12-14",
+      "evidence": "Public page or README inspected without authentication; code execution not tested"
+    },
+    {
+      "id": "avb-mech-book",
+      "title": "Inside the Black Box: mechanistic interpretability",
+      "url": "https://mechinterp.neuralavb.com/",
+      "format": "Guide",
+      "access": "public",
+      "checkedAt": "2026-12-14",
+      "evidence": "Public page or README inspected without authentication; code execution not tested"
+    },
+    {
+      "id": "avb-mech-superposition",
+      "title": "Features and superposition",
+      "url": "https://mechinterp.neuralavb.com/03-superposition.html",
+      "format": "Guide",
+      "access": "public",
+      "checkedAt": "2026-12-14",
+      "evidence": "Public page or README inspected without authentication; code execution not tested"
+    },
+    {
+      "id": "avb-mech-transformers",
+      "title": "Transformer circuits and the residual stream",
+      "url": "https://mechinterp.neuralavb.com/04-transformers.html",
+      "format": "Guide",
+      "access": "public",
+      "checkedAt": "2026-12-14",
+      "evidence": "Public page or README inspected without authentication; code execution not tested"
+    },
+    {
+      "id": "avb-learn-mech-interp",
+      "title": "Learn Mechanistic Interpretability: experiments",
+      "url": "https://github.com/avbiswas/learn-mech-interp",
+      "format": "Code",
+      "access": "public",
+      "checkedAt": "2026-12-14",
+      "evidence": "Public page or README inspected without authentication; code execution not tested"
+    },
+    {
+      "id": "avb-vision-meme",
+      "title": "Meme search with CLIP",
+      "url": "https://vision.neuralavb.com/meme-search/",
+      "format": "Guide",
+      "access": "public",
+      "checkedAt": "2026-12-14",
+      "evidence": "Public page or README inspected without authentication; code execution not tested"
+    },
+    {
+      "id": "avb-vision-pdf",
+      "title": "PDF layout parser",
+      "url": "https://vision.neuralavb.com/pdf-parser/",
+      "format": "Guide",
+      "access": "public",
+      "checkedAt": "2026-12-14",
+      "evidence": "Public page or README inspected without authentication; code execution not tested"
+    },
+    {
+      "id": "avb-vision-tennis",
+      "title": "Tennis tracker with heatmaps and distillation",
+      "url": "https://vision.neuralavb.com/tennis-tracker/",
+      "format": "Guide",
+      "access": "public",
+      "checkedAt": "2026-12-14",
+      "evidence": "Public page or README inspected without authentication; code execution not tested"
+    },
+    {
+      "id": "avb-vision-recipes",
+      "title": "Computer Vision Recipes",
+      "url": "https://github.com/avbiswas/computer_vision_recipes",
+      "format": "Code",
+      "access": "public",
+      "checkedAt": "2026-12-14",
+      "evidence": "Public page or README inspected without authentication; code execution not tested"
+    },
+    {
+      "id": "avb-vlm",
+      "title": "Train a vision-language model",
+      "url": "https://github.com/avbiswas/vlm",
+      "format": "Code",
+      "access": "public",
+      "checkedAt": "2026-12-14",
+      "evidence": "Public page or README inspected without authentication; code execution not tested"
+    },
+    {
+      "id": "avb-vision-world",
+      "title": "World model: a playable dream",
+      "url": "https://vision.neuralavb.com/world-model/",
+      "format": "Guide",
+      "access": "public",
+      "checkedAt": "2026-12-14",
+      "evidence": "Public page or README inspected without authentication; code execution not tested"
+    },
+    {
+      "id": "avb-vision-gta",
+      "title": "Diffusion world models from driving video",
+      "url": "https://vision.neuralavb.com/gta6-world-model/",
+      "format": "Guide",
+      "access": "public",
+      "checkedAt": "2026-12-14",
+      "evidence": "Public page or README inspected without authentication; code execution not tested"
+    },
+    {
+      "id": "avb-fast-rlm",
+      "title": "Fast RLM: recursive language-model experiments",
+      "url": "https://github.com/avbiswas/fast-rlm",
+      "format": "Code",
+      "access": "public",
+      "checkedAt": "2026-12-14",
+      "evidence": "Public page or README inspected without authentication; code execution not tested"
+    },
+    {
+      "id": "avb-neural-swarms",
+      "title": "Neural Swarms: multi-agent harness",
+      "url": "https://github.com/avbiswas/neural-swarms",
+      "format": "Code",
+      "access": "public",
+      "checkedAt": "2026-12-14",
+      "evidence": "Public page or README inspected without authentication; code execution not tested"
+    },
+    {
+      "id": "avb-neural-agent",
+      "title": "Neural Agent: an always-on agent",
+      "url": "https://github.com/avbiswas/neural-agent",
+      "format": "Code",
+      "access": "public",
+      "checkedAt": "2026-12-14",
+      "evidence": "Public page or README inspected without authentication; code execution not tested"
+    }
+  ]
+}

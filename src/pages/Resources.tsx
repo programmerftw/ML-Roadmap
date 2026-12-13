@@ -1,17 +1,10 @@
 import { Bookmark, Search } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
-import { phases, resources } from '../data/roadmapData';
-import { track, trackSources } from '../data/inference';
-import { lectures } from '../data/examples';
-import ResourceLink from '../components/ResourceLink';
+import { phases } from '../data/roadmapData';
+import { track } from '../data/inference';
+import { findResources, resourceFormats } from '../data/resourceLibrary';
+import ResourceCard from '../components/ResourceCard';
 import { useProgress } from '../progress';
-
-const library = [
-  ...resources.map(item => ({ ...item, key: item.phase.id, focus: item.lesson.title })),
-  ...lectures,
-  ...trackSources,
-];
-const formats = [...new Set(library.map(item => item.format))];
 
 export default function Resources() {
   const [params, setParams] = useSearchParams();
@@ -26,19 +19,15 @@ export default function Resources() {
     else next.delete(key);
     setParams(next, { replace: true });
   }
-  const filtered = library.filter(item =>
-    (!onlySaved || saved.includes(item.url)) && (!phase || phase === item.key || (phase === 'inference' && item.key.startsWith('inference-')))
-    && (!format || format === item.format)
-    && `${item.title} ${item.author} ${item.phase.title} ${item.focus}`.toLowerCase().includes(term.trim().toLowerCase()));
-  const matches = [...new Map(filtered.map(item => [item.url, item])).values()];
+  const matches = findResources(params, saved);
   return <div className="wrap library">
     <div className="page-heading">
       <div className="mono accent">Library</div>
       <h1>Resources<span>.</span></h1>
-      <p>Courses, papers, videos, code, and guides from both tracks. Bookmark a resource to save it in this browser.</p>
+      <p>Videos, courses, papers and guides for every stage of the curriculum. Save useful resources to return to later.</p>
     </div>
-    <section className="filters" aria-label="Filter resources">
-      <label><Search size={18} /><input type="search" aria-label="Search resources" placeholder="Search by title, topic, or author" value={term} onChange={e => filter('q', e.target.value)} /></label>
+    <section className="library-filters" aria-label="Filter resources">
+      <label className="library-search"><Search size={18} aria-hidden="true" /><input type="search" aria-label="Search resources" placeholder="Search by title, topic or author" value={term} onChange={e => filter('q', e.target.value)} /></label>
       <select aria-label="Phase" value={phase ?? ''} onChange={e => filter('phase', e.target.value)}>
         <option value="">All phases</option>
         <optgroup label="AI/ML roadmap">
@@ -48,19 +37,26 @@ export default function Resources() {
           <option value="inference">All inference phases</option>
           {track.map(item => <option key={item.id} value={`inference-${item.id}`}>{item.title}</option>)}
         </optgroup>
+        <option value="exploration">Further exploration</option>
       </select>
       <select aria-label="Format" value={format ?? ''} onChange={e => filter('format', e.target.value)}>
         <option value="">All formats</option>
-        {formats.map(item => <option key={item}>{item}</option>)}
+        {resourceFormats.map(item => <option key={item}>{item}</option>)}
       </select>
-      <button className="btn" aria-pressed={onlySaved} onClick={() => filter('saved', onlySaved ? '' : '1')}><Bookmark /> Saved ({saved.length})</button>
+      <button className="btn library-saved" aria-pressed={onlySaved} onClick={() => filter('saved', onlySaved ? '' : '1')}><Bookmark aria-hidden="true" /> Saved ({saved.length})</button>
     </section>
-    <div className="result-count">
-      <span role="status">{matches.length} {matches.length === 1 ? 'resource' : 'resources'}</span>
+    <div className="library-results">
+      <span role="status" aria-live="polite">{matches.length} {matches.length === 1 ? 'resource' : 'resources'}</span>
       {params.size > 0 && <button onClick={() => setParams({})}>Clear filters</button>}
+      <span className="library-order">{term.trim() ? 'Best matches' : 'Curriculum order'}</span>
     </div>
-    {matches.length ? <div className="library-list">
-      {matches.map(item => <ResourceLink key={item.url} resource={item} topic={item.phase.title} />)}
-    </div> : <p className="empty">{onlySaved && !saved.length ? 'No bookmarks yet. Use the bookmark button on a resource to save it here.' : 'Nothing matches these filters. Try a different topic or format.'}</p>}
+    {matches.length ? <div className="resource-grid">
+      {matches.map(item => <ResourceCard key={item.url} resource={item} topic={item.phase.title} />)}
+    </div> : <div className="library-empty">
+      <Bookmark size={24} aria-hidden="true" />
+      <h2>{onlySaved && !saved.length ? 'Your saved resources will appear here' : 'No matching resources'}</h2>
+      <p>{onlySaved && !saved.length ? 'Use the bookmark on any resource to keep it in this browser.' : 'Try a broader search or choose another phase or format.'}</p>
+      <button className="btn" onClick={() => setParams({})}>Browse all resources</button>
+    </div>}
   </div>;
 }

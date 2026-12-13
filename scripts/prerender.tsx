@@ -4,6 +4,7 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server.js';
 import { Site } from '../src/App';
 import { pages } from '../src/data/pages';
+import { resourceStructuredData } from '../src/data/resourceSeo';
 
 const template = await readFile('dist/index.html', 'utf8');
 const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -26,6 +27,9 @@ for (const [path, meta] of Object.entries(pages)) {
     <meta property="og:type" content="website" />
     {privatePage && <meta name="robots" content="noindex" />}
     {url && <link rel="canonical" href={url} />}
+    {path === '/resources' && <script id="resource-structured-data" type="application/ld+json" dangerouslySetInnerHTML={{
+      __html: JSON.stringify(resourceStructuredData(origin || '')).replace(/</g, '\\u003c'),
+    }} />}
   </>);
   const body = renderToString(<StaticRouter location={path}><Site /></StaticRouter>);
   if (!body.includes('<h1')) throw new Error(`No heading for ${path}`);

@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 import './inference.css';
+import './resources.css';
 
 const root = document.getElementById('root')!;
 const app = <StrictMode><App /></StrictMode>;

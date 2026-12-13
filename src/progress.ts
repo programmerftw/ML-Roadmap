@@ -1,14 +1,13 @@
 import { createContext, useContext, useEffect, useState, useSyncExternalStore } from 'react';
-import { resources, units } from './data/roadmapData';
-import { trackSources, trackUnits } from './data/inference';
-import { lectures } from './data/examples';
+import { units } from './data/roadmapData';
+import { trackUnits } from './data/inference';
+import { bookmarkUrls } from './data/resourceLibrary';
 
 const key = 'ml-roadmap:v1';
 const initial = {
   done: [] as string[], saved: [] as string[], last: '', dark: false, list: false,
   inference: [] as string[], lastInference: '',
 };
-const links = [...new Set([...resources, ...lectures, ...trackSources].map(item => item.url))];
 const subscribe = () => () => {};
 
 // Keep the first hydrated render identical to the static HTML.
@@ -22,7 +21,7 @@ function load() {
     const data = JSON.parse(localStorage.getItem(key) ?? '{}');
     return {
       done: units.filter(unit => data.done?.includes(unit.path)).map(unit => unit.path),
-      saved: links.filter(url => data.saved?.includes(url)),
+      saved: bookmarkUrls.filter(url => data.saved?.includes(url)),
       inference: trackUnits.filter(unit => data.inference?.includes(unit.path)).map(unit => unit.path),
       lastInference: trackUnits.find(unit => unit.path === data.lastInference)?.path ?? '',
       last: units.find(unit => unit.path === data.last)?.path ?? '',

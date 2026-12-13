@@ -9,6 +9,7 @@ import type { InferencePhase } from '../data/inference/types';
 import { numberLabel } from '../data/roadmapData';
 import { useProgress } from '../progress';
 import { PhaseNotes } from './Notebook';
+import LessonResources from '../components/LessonResources';
 
 function Lab({ phase }: { phase: InferencePhase }) {
   const { lab } = phase;
@@ -109,6 +110,7 @@ export default function InferenceReader() {
           </Link>
         </div>
         <section id="notes"><h2>Phase notes</h2><PhaseNotes id={phase.id} /></section>
+        <LessonResources path={pathname} />
         <Sources phase={phase} />
         <div className="flex-line reader-tail">
           <Link className="text-link" to={pathFor(phase, 'lab')}>Phase lab</Link>
